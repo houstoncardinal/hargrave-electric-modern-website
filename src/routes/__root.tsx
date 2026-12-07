@@ -12,29 +12,36 @@ import { useEffect, type ReactNode } from "react";
 
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { BackToTop, ContactRouter, MobileActionBar } from "@/components/site/Chrome";
+import { CommandMenu } from "@/components/site/CommandMenu";
 import { Toaster } from "@/components/ui/sonner";
+import { buttonClass } from "@/components/site/button";
+import { company, home } from "@/lib/content";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
+    <section className="relative isolate overflow-hidden bg-ink text-white">
+      <img
+        aria-hidden
+        src="/images/heroes/top-golf.webp"
+        alt=""
+        className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
+      />
+      <div className="shell flex min-h-[60svh] flex-col justify-end py-20">
+        <p className="eyebrow text-sky">404</p>
+        <h1 className="t-hero mt-5 text-white">Page not found</h1>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link to="/" className={buttonClass.light}>
+            Home
           </Link>
+          <a href={company.phoneHref} className={buttonClass.glass}>
+            {company.phone}
+          </a>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -78,29 +85,54 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
+    // Each content route, / included, sets its own title/description. Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Hargrave Electric Co. | Design-Build Electrical Contractor, Houston TX" },
-      { name: "description", content: "Hargrave Electric is a family-owned design-build electrical contracting firm in Houston, Texas." },
-      { name: "author", content: "Hargrave Electric Co." },
-      { property: "og:title", content: "Hargrave Electric Co." },
-      { property: "og:description", content: "Design-build electrical contracting in Houston, Texas." },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#ffffff" },
+      { title: "Hargrave Electric" },
+      { name: "description", content: home.body[0] },
+      { name: "author", content: company.name },
+      { property: "og:site_name", content: "Hargrave Electric" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:opsz,wght@14..32,400..700&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Electrician",
+          name: company.name,
+          slogan: home.title,
+          description: home.body[0],
+          telephone: "+1-281-955-5491",
+          faxNumber: "+1-281-955-5698",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: company.street,
+            addressLocality: company.locality,
+            addressRegion: company.region,
+            postalCode: company.postalCode,
+            addressCountry: "US",
+          },
+          hasMap: company.mapUrl,
+          areaServed: "Houston, Texas",
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -111,7 +143,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -126,15 +158,25 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  // Opt in to scroll-reveal motion once the client is running (content stays visible without JS).
+  useEffect(() => {
+    document.documentElement.classList.add("motion-ready");
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
-      <main>
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <main id="main-content" tabIndex={-1} className="pt-[var(--header-full)] outline-none">
         <Outlet />
       </main>
       <SiteFooter />
-      <Toaster />
+      <div aria-hidden className="h-16 lg:hidden" />
+      <MobileActionBar />
+      <ContactRouter />
+      <CommandMenu />
+      <BackToTop />
+      <Toaster position="bottom-center" />
     </QueryClientProvider>
   );
 }

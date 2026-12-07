@@ -13,8 +13,13 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FinancialAbilityRouteImport } from './routes/financial-ability'
+import { Route as GreatPeopleDoGreatWorkRouteImport } from './routes/great-people-do-great-work'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as AboutExperienceRouteImport } from './routes/about/experience'
+import { Route as AboutFinancialAbilityRouteImport } from './routes/about/financial-ability'
+import { Route as GreatPeopleDoGreatWorkMemberRouteImport } from './routes/great-people-do-great-work_.$member'
+import { Route as PortfolioProjectRouteImport } from './routes/portfolio_.$project'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +41,11 @@ const FinancialAbilityRoute = FinancialAbilityRouteImport.update({
   path: '/financial-ability',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GreatPeopleDoGreatWorkRoute = GreatPeopleDoGreatWorkRouteImport.update({
+  id: '/great-people-do-great-work',
+  path: '/great-people-do-great-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
@@ -46,22 +56,53 @@ const TeamRoute = TeamRouteImport.update({
   path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutExperienceRoute = AboutExperienceRouteImport.update({
+  id: '/about/experience',
+  path: '/about/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutFinancialAbilityRoute = AboutFinancialAbilityRouteImport.update({
+  id: '/about/financial-ability',
+  path: '/about/financial-ability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GreatPeopleDoGreatWorkMemberRoute =
+  GreatPeopleDoGreatWorkMemberRouteImport.update({
+    id: '/great-people-do-great-work_/$member',
+    path: '/great-people-do-great-work/$member',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PortfolioProjectRoute = PortfolioProjectRouteImport.update({
+  id: '/portfolio_/$project',
+  path: '/portfolio/$project',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/financial-ability': typeof FinancialAbilityRoute
+  '/great-people-do-great-work': typeof GreatPeopleDoGreatWorkRoute
   '/portfolio': typeof PortfolioRoute
   '/team': typeof TeamRoute
+  '/about/experience': typeof AboutExperienceRoute
+  '/about/financial-ability': typeof AboutFinancialAbilityRoute
+  '/great-people-do-great-work/$member': typeof GreatPeopleDoGreatWorkMemberRoute
+  '/portfolio/$project': typeof PortfolioProjectRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/financial-ability': typeof FinancialAbilityRoute
+  '/great-people-do-great-work': typeof GreatPeopleDoGreatWorkRoute
   '/portfolio': typeof PortfolioRoute
   '/team': typeof TeamRoute
+  '/about/experience': typeof AboutExperienceRoute
+  '/about/financial-ability': typeof AboutFinancialAbilityRoute
+  '/great-people-do-great-work/$member': typeof GreatPeopleDoGreatWorkMemberRoute
+  '/portfolio/$project': typeof PortfolioProjectRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,8 +110,13 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/financial-ability': typeof FinancialAbilityRoute
+  '/great-people-do-great-work': typeof GreatPeopleDoGreatWorkRoute
   '/portfolio': typeof PortfolioRoute
   '/team': typeof TeamRoute
+  '/about/experience': typeof AboutExperienceRoute
+  '/about/financial-ability': typeof AboutFinancialAbilityRoute
+  '/great-people-do-great-work_/$member': typeof GreatPeopleDoGreatWorkMemberRoute
+  '/portfolio_/$project': typeof PortfolioProjectRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -79,24 +125,39 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience'
     | '/financial-ability'
+    | '/great-people-do-great-work'
     | '/portfolio'
     | '/team'
+    | '/about/experience'
+    | '/about/financial-ability'
+    | '/great-people-do-great-work/$member'
+    | '/portfolio/$project'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contact'
     | '/experience'
     | '/financial-ability'
+    | '/great-people-do-great-work'
     | '/portfolio'
     | '/team'
+    | '/about/experience'
+    | '/about/financial-ability'
+    | '/great-people-do-great-work/$member'
+    | '/portfolio/$project'
   id:
     | '__root__'
     | '/'
     | '/contact'
     | '/experience'
     | '/financial-ability'
+    | '/great-people-do-great-work'
     | '/portfolio'
     | '/team'
+    | '/about/experience'
+    | '/about/financial-ability'
+    | '/great-people-do-great-work_/$member'
+    | '/portfolio_/$project'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,8 +165,13 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ExperienceRoute: typeof ExperienceRoute
   FinancialAbilityRoute: typeof FinancialAbilityRoute
+  GreatPeopleDoGreatWorkRoute: typeof GreatPeopleDoGreatWorkRoute
   PortfolioRoute: typeof PortfolioRoute
   TeamRoute: typeof TeamRoute
+  AboutExperienceRoute: typeof AboutExperienceRoute
+  AboutFinancialAbilityRoute: typeof AboutFinancialAbilityRoute
+  GreatPeopleDoGreatWorkMemberRoute: typeof GreatPeopleDoGreatWorkMemberRoute
+  PortfolioProjectRoute: typeof PortfolioProjectRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -138,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinancialAbilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/great-people-do-great-work': {
+      id: '/great-people-do-great-work'
+      path: '/great-people-do-great-work'
+      fullPath: '/great-people-do-great-work'
+      preLoaderRoute: typeof GreatPeopleDoGreatWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/portfolio': {
       id: '/portfolio'
       path: '/portfolio'
@@ -152,6 +225,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about/experience': {
+      id: '/about/experience'
+      path: '/about/experience'
+      fullPath: '/about/experience'
+      preLoaderRoute: typeof AboutExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/financial-ability': {
+      id: '/about/financial-ability'
+      path: '/about/financial-ability'
+      fullPath: '/about/financial-ability'
+      preLoaderRoute: typeof AboutFinancialAbilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/great-people-do-great-work_/$member': {
+      id: '/great-people-do-great-work_/$member'
+      path: '/great-people-do-great-work/$member'
+      fullPath: '/great-people-do-great-work/$member'
+      preLoaderRoute: typeof GreatPeopleDoGreatWorkMemberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio_/$project': {
+      id: '/portfolio_/$project'
+      path: '/portfolio/$project'
+      fullPath: '/portfolio/$project'
+      preLoaderRoute: typeof PortfolioProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -160,8 +261,13 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ExperienceRoute: ExperienceRoute,
   FinancialAbilityRoute: FinancialAbilityRoute,
+  GreatPeopleDoGreatWorkRoute: GreatPeopleDoGreatWorkRoute,
   PortfolioRoute: PortfolioRoute,
   TeamRoute: TeamRoute,
+  AboutExperienceRoute: AboutExperienceRoute,
+  AboutFinancialAbilityRoute: AboutFinancialAbilityRoute,
+  GreatPeopleDoGreatWorkMemberRoute: GreatPeopleDoGreatWorkMemberRoute,
+  PortfolioProjectRoute: PortfolioProjectRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

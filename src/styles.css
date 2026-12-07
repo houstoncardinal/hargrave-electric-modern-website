@@ -4,14 +4,22 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Hargrave Electric — design tokens
+ * Type: Inter Tight for headlines and figures, Inter for text — a clean Swiss grotesk pairing.
+ * Colour: white paper, cool stone, Hargrave navy for type, Hargrave blue for action and one
+ * solid band, the logo red only for the 25-year mark.
+ */
 @theme inline {
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
-  --radius-xl: calc(var(--radius) + 6px);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -31,73 +39,357 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-soft: var(--brand-soft);
+  --color-signal: var(--signal);
   --color-ink: var(--ink);
-  --color-ink-foreground: var(--ink-foreground);
-  --color-ink-muted: var(--ink-muted);
-  --color-ink-border: var(--ink-border);
-  --color-volt: var(--volt);
+  --color-ink-2: var(--ink-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-rule: var(--rule);
+  --color-sky: var(--sky);
+  --color-signal-dark: var(--signal-dark);
+  --color-signal-soft: var(--signal-soft);
+  --color-navy-2: var(--navy-2);
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.985 0.003 250);
-  --foreground: oklch(0.2 0.04 262);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.04 262);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.04 262);
-  --primary: oklch(0.42 0.17 262);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.95 0.008 255);
-  --secondary-foreground: oklch(0.2 0.04 262);
-  --muted: oklch(0.95 0.008 255);
-  --muted-foreground: oklch(0.5 0.03 258);
-  --accent: oklch(0.6 0.2 25);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.9 0.01 255);
-  --input: oklch(0.88 0.012 255);
-  --ring: oklch(0.42 0.17 262);
-  --ink: oklch(0.17 0.035 262);
-  --ink-foreground: oklch(0.97 0.005 250);
-  --ink-muted: oklch(0.72 0.03 258);
-  --ink-border: oklch(1 0 0 / 12%);
-  --volt: oklch(0.6 0.2 25);
-  --gradient-hero: linear-gradient(180deg, oklch(0.17 0.035 262 / 0.35) 0%, oklch(0.17 0.035 262 / 0.75) 60%, oklch(0.17 0.035 262) 100%);
-  --gradient-side: linear-gradient(90deg, oklch(0.17 0.035 262 / 0.92) 0%, oklch(0.17 0.035 262 / 0.55) 55%, oklch(0.17 0.035 262 / 0.2) 100%);
-  --shadow-lift: 0 24px 48px -24px oklch(0.17 0.035 262 / 0.35);
+  --radius: 6px;
+  --brand: #0055a5; /* Hargrave blue */
+  --brand-dark: #004283;
+  --brand-soft: #e6eef8;
+  --signal: #d8505a; /* logo red (the HE mark) */
+  --signal-dark: #bf3c47;
+  --signal-soft: #fcedee;
+  --ink: #0a2d55; /* deep shade of the logo blue — headings and dark panels */
+  --ink-2: #0e3a6b;
+  --surface: #f2f5f8; /* cool stone */
+  --sky: #5aa9f0; /* highlight on navy */
+  --navy-2: #0e3a6b;
+  --surface-2: #e2e7ec;
+  --rule: #d3dae2;
+  --background: #ffffff;
+  --foreground: #0a2d55;
+  --text: #46546a;
+  --card: #ffffff;
+  --card-foreground: #0a2d55;
+  --popover: #ffffff;
+  --popover-foreground: #0a2d55;
+  --primary: #0055a5;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f4;
+  --secondary-foreground: #0a2d55;
+  --muted: #eef1f4;
+  --muted-foreground: #5f6d80;
+  --accent: #e6eef8;
+  --accent-foreground: #0a2d55;
+  --destructive: #bf3c47;
+  --destructive-foreground: #ffffff;
+  --border: #dde3e9;
+  --input: #c9d2dc;
+  --ring: #0055a5;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Header: 3px brand stripe + main bar (--header-h, used for sticky offsets) and, on large
+     screens, a utility row above it that tucks away on scroll (--header-full). */
+  --header-h: calc(4.25rem + 3px);
+  --header-full: var(--header-h);
+  --shadow-card: 0 1px 2px rgb(10 34 64 / 0.05), 0 8px 24px -12px rgb(10 34 64 / 0.18);
+  --shadow-float: 0 2px 6px rgb(10 34 64 / 0.06), 0 30px 60px -24px rgb(10 34 64 / 0.35);
+}
+
+@media (width >= 64rem) {
+  :root {
+    --header-h: calc(4.75rem + 3px);
+    --header-full: calc(var(--header-h) + 2.5rem);
+  }
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
+  * {
+    border-color: var(--color-border);
   }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    font-feature-settings: "kern", "calt";
+    font-optical-sizing: auto;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
+/* ---------- Layout ---------- */
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+@utility section-y {
+  padding-block: 3.5rem;
+  @media (width >= 48rem) {
+    padding-block: 5.5rem;
+  }
+}
+/* Small section label: plain brand-blue text. */
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--brand);
 }
-@utility bg-hero-fade { background-image: var(--gradient-hero); }
-@utility bg-side-fade { background-image: var(--gradient-side); }
-@utility shadow-lift { box-shadow: var(--shadow-lift); }
-@utility grid-lines {
-  background-image:
-    linear-gradient(var(--ink-border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--ink-border) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* The logo's two colours as a stripe. */
+@utility brand-stripe {
+  background: linear-gradient(90deg, var(--brand) 0 78%, var(--signal) 78% 100%);
+}
+@utility card {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
+}
+/* Dark glass for controls over photos and on navy. */
+@utility glass {
+  background: rgb(10 34 64 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+/* Side-head layout: section name in a left rail, content in the remaining columns. */
+@utility rail {
+  display: grid;
+  gap: 1.25rem;
+  @media (width >= 64rem) {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 3rem;
+  }
 }
 
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
-@utility animate-rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-@utility animate-kenburns { animation: kenburns 14s ease-out both; }
+/* ---------- Type ---------- */
+/* Inter Tight for headlines, figures and project names; Inter for everything else. */
+@utility wide {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@utility t-hero {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+@utility t-page {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.25rem, 4.6vw, 4.125rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+@utility t-section {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+@utility t-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+@utility t-figure {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+@utility t-lead {
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+/* Section name in the side rail. */
+@utility side-head {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--brand);
+  line-height: 1.3;
+}
+
+/* Underline link — line grows from the left on hover. */
+@utility ulink {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease);
+  padding-bottom: 2px;
+  &:hover {
+    background-size: 100% 1.5px;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(102%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@utility animate-kenburns {
+  animation: kenburns 8s ease-out both;
+}
+@utility animate-rise {
+  animation: rise 0.8s var(--ease) both;
+}
+@utility animate-line {
+  animation: line-up 1s var(--ease) both;
+}
+@utility animate-wipe {
+  animation: wipe 1.3s var(--ease) both;
+}
+@utility animate-progress {
+  animation: progress linear both;
+  transform-origin: left;
+}
+
+/* Reveal on scroll — content is visible without JS; hidden only after the client opts in. */
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.motion-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Route transitions (View Transitions API; ignored where unsupported) */
+::view-transition-old(root) {
+  animation: vt-out 0.15s ease both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.3s var(--ease) both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  [data-no-print] {
+    display: none !important;
+  }
+}
