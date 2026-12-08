@@ -294,7 +294,7 @@ function ProjectPage() {
                     to="/portfolio/$project"
                     params={{ project: o.slug }}
                     className={cn(
-                      "group flex items-center gap-4 rounded-xl border p-3 transition-colors hover:border-brand/40 hover:bg-surface",
+                      "group flex min-w-0 items-center gap-4 rounded-xl border p-3 transition-colors hover:border-brand/40 hover:bg-surface",
                       dir === "next" && "sm:justify-end sm:text-right",
                     )}
                   >

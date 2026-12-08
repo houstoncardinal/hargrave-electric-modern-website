@@ -1,8 +1,9 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUp, MessageSquare, Phone } from "lucide-react";
+import { ArrowUp, Phone, Wrench } from "lucide-react";
 import { affiliations, company, contact } from "@/lib/content";
 import { OPEN_CONTACT_EVENT } from "@/lib/ui";
+import { servicePath } from "@/lib/service";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ */
@@ -64,12 +65,12 @@ export function MobileActionBar() {
         {company.phone}
       </a>
       <Link
-        to="/contact"
-        hash="inquiry"
+        to={servicePath}
+        hash="request"
         className="flex h-12 items-center justify-center gap-2 rounded-lg bg-signal text-sm font-semibold text-white"
       >
-        <MessageSquare className="h-4 w-4" />
-        {contact.label}
+        <Wrench className="h-4 w-4" />
+        Request Service
       </Link>
     </div>
   );

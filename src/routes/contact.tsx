@@ -17,6 +17,7 @@ import { Testimonial } from "@/components/site/Page";
 import { Affiliations } from "@/components/site/Chrome";
 import { InquiryForm } from "@/components/site/InquiryForm";
 import { StatsBar } from "@/components/site/Sections";
+import { ServiceContact } from "@/components/site/Service";
 import { cn } from "@/lib/utils";
 
 type Search = { type?: string | undefined };
@@ -69,9 +70,11 @@ function Contact() {
           src={banners.contact.src}
           alt=""
           fetchPriority="high"
-          className="absolute inset-0 -z-10 h-full w-full object-cover animate-kenburns"
+          className="duotone absolute inset-0 -z-10 h-full w-full object-cover animate-kenburns"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/45" />
+        <div className="absolute inset-0 -z-10 bg-brand/85 mix-blend-multiply" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
+        <div aria-hidden className="brand-stripe absolute inset-x-0 bottom-0 h-1" />
         <div className="shell pb-10 pt-8 md:pb-12 md:pt-12 lg:pt-14">
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-1.5 text-sm text-white/70">
@@ -88,9 +91,10 @@ function Contact() {
               </li>
             </ol>
           </nav>
-          <div className="mt-6">
+          <div className="mt-8">
             <div>
-              <h1 className="t-page text-white">{contact.title}</h1>
+              <p className="eyebrow text-white/85">{contact.label}</p>
+              <h1 className="t-page mt-5 text-white">{contact.title}</h1>
               <p className="mt-4 text-lg text-white/80">{company.name}</p>
             </div>
             <div className="mt-8 grid gap-3 md:grid-cols-3">
@@ -220,18 +224,7 @@ function Contact() {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-brand" />
               </a>
             </div>
-            <a
-              href={company.phoneHref}
-              className="group block rounded-xl bg-brand p-6 text-white transition-colors hover:bg-brand-dark"
-            >
-              <span className="flex items-center gap-2 text-sm text-white/75">
-                <Phone className="h-4 w-4" /> Phone:
-              </span>
-              <span className="t-figure mt-2 block text-[1.875rem] text-white">
-                {company.phone}
-              </span>
-              <span className="mt-2 block text-sm text-white/70">Fax: {company.fax}</span>
-            </a>
+            <ServiceContact />
             <div className="card p-5">
               <Link
                 to="/about/financial-ability"

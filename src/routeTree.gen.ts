@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ElectricalMaintenanceProgramRouteImport } from './routes/electrical-maintenance-program'
+import { Route as ElectricalServiceRouteImport } from './routes/electrical-service'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FinancialAbilityRouteImport } from './routes/financial-ability'
 import { Route as GreatPeopleDoGreatWorkRouteImport } from './routes/great-people-do-great-work'
@@ -29,6 +31,17 @@ const IndexRoute = IndexRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElectricalMaintenanceProgramRoute =
+  ElectricalMaintenanceProgramRouteImport.update({
+    id: '/electrical-maintenance-program',
+    path: '/electrical-maintenance-program',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ElectricalServiceRoute = ElectricalServiceRouteImport.update({
+  id: '/electrical-service',
+  path: '/electrical-service',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperienceRoute = ExperienceRouteImport.update({
@@ -81,6 +94,8 @@ const PortfolioProjectRoute = PortfolioProjectRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/electrical-maintenance-program': typeof ElectricalMaintenanceProgramRoute
+  '/electrical-service': typeof ElectricalServiceRoute
   '/experience': typeof ExperienceRoute
   '/financial-ability': typeof FinancialAbilityRoute
   '/great-people-do-great-work': typeof GreatPeopleDoGreatWorkRoute
@@ -94,6 +109,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/electrical-maintenance-program': typeof ElectricalMaintenanceProgramRoute
+  '/electrical-service': typeof ElectricalServiceRoute
   '/experience': typeof ExperienceRoute
   '/financial-ability': typeof FinancialAbilityRoute
   '/great-people-do-great-work': typeof GreatPeopleDoGreatWorkRoute
@@ -108,6 +125,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/electrical-maintenance-program': typeof ElectricalMaintenanceProgramRoute
+  '/electrical-service': typeof ElectricalServiceRoute
   '/experience': typeof ExperienceRoute
   '/financial-ability': typeof FinancialAbilityRoute
   '/great-people-do-great-work': typeof GreatPeopleDoGreatWorkRoute
@@ -123,6 +142,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contact'
+    | '/electrical-maintenance-program'
+    | '/electrical-service'
     | '/experience'
     | '/financial-ability'
     | '/great-people-do-great-work'
@@ -136,6 +157,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/contact'
+    | '/electrical-maintenance-program'
+    | '/electrical-service'
     | '/experience'
     | '/financial-ability'
     | '/great-people-do-great-work'
@@ -149,6 +172,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/contact'
+    | '/electrical-maintenance-program'
+    | '/electrical-service'
     | '/experience'
     | '/financial-ability'
     | '/great-people-do-great-work'
@@ -163,6 +188,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
+  ElectricalMaintenanceProgramRoute: typeof ElectricalMaintenanceProgramRoute
+  ElectricalServiceRoute: typeof ElectricalServiceRoute
   ExperienceRoute: typeof ExperienceRoute
   FinancialAbilityRoute: typeof FinancialAbilityRoute
   GreatPeopleDoGreatWorkRoute: typeof GreatPeopleDoGreatWorkRoute
@@ -188,6 +215,20 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/electrical-maintenance-program': {
+      id: '/electrical-maintenance-program'
+      path: '/electrical-maintenance-program'
+      fullPath: '/electrical-maintenance-program'
+      preLoaderRoute: typeof ElectricalMaintenanceProgramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/electrical-service': {
+      id: '/electrical-service'
+      path: '/electrical-service'
+      fullPath: '/electrical-service'
+      preLoaderRoute: typeof ElectricalServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experience': {
@@ -259,6 +300,8 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
+  ElectricalMaintenanceProgramRoute: ElectricalMaintenanceProgramRoute,
+  ElectricalServiceRoute: ElectricalServiceRoute,
   ExperienceRoute: ExperienceRoute,
   FinancialAbilityRoute: FinancialAbilityRoute,
   GreatPeopleDoGreatWorkRoute: GreatPeopleDoGreatWorkRoute,

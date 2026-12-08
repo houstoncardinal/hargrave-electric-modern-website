@@ -180,11 +180,25 @@
 }
 /* Small section label: plain brand-blue text. */
 @utility eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--brand);
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.75rem;
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--brand) 0 70%, var(--signal) 70% 100%);
+  }
+}
+/* Duotone photograph in the logo blue (apply to the <img>; pair with a .duotone-wash layer). */
+@utility duotone {
+  filter: grayscale(1) contrast(1.15) brightness(1.08);
 }
 /* The logo's two colours as a stripe. */
 @utility brand-stripe {

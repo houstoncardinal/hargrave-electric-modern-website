@@ -1,9 +1,9 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowUpRight, Camera, ChevronRight, Phone, Quote } from "lucide-react";
+import { servicePath } from "@/lib/service";
 import { allProjects, company, contact, portfolio, team, type Member } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { openContact } from "@/lib/ui";
 import { buttonClass } from "./button";
 import { Reveal } from "./Motion";
 
@@ -59,6 +59,30 @@ export function ContactBtn({
       className={cn(buttonClass[variant], className)}
     >
       {children ?? contact.title}
+    </Link>
+  );
+}
+
+/** "Request Service": the Service Department form, optionally with the need chosen. */
+export function RequestBtn({
+  need,
+  variant = "accent",
+  className,
+  children,
+}: {
+  need?: string;
+  variant?: Variant;
+  className?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <Link
+      to={servicePath}
+      search={need ? { need } : {}}
+      hash="request"
+      className={cn(buttonClass[variant], className)}
+    >
+      {children ?? "Request Service"}
     </Link>
   );
 }
@@ -160,16 +184,18 @@ export function PageBanner({
             src={photo.src}
             alt=""
             fetchPriority="high"
-            className="h-full w-full object-cover animate-kenburns"
+            className="duotone h-full w-full object-cover animate-kenburns"
           />
         ) : (
           backdrop
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/75 to-ink/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/40" />
+        {photo && <div className="absolute inset-0 bg-brand/85 mix-blend-multiply" />}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/30" />
       </div>
+      <div aria-hidden className="brand-stripe absolute inset-x-0 bottom-0 h-1" />
 
-      <div className="shell pb-8 pt-8 md:pb-12 md:pt-12 lg:pt-16">
+      <div className="shell pb-10 pt-8 md:pb-14 md:pt-12 lg:pb-16 lg:pt-16">
         <nav aria-label="Breadcrumb" className="animate-rise">
           <ol className="flex items-center gap-1.5 text-sm text-white/70">
             <li>
@@ -185,9 +211,10 @@ export function PageBanner({
             </li>
           </ol>
         </nav>
-        <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-8">
-            <h1 className="t-page text-white">
+            <p className="eyebrow text-white/85 animate-rise">{label}</p>
+            <h1 className="t-page mt-5 text-white">
               <span className="block overflow-hidden pb-[0.06em]">
                 <span className="block animate-line">{title}</span>
               </span>
@@ -200,7 +227,7 @@ export function PageBanner({
             <div className="mt-8 flex flex-wrap gap-3 animate-rise [animation-delay:250ms]">
               {actions ?? (
                 <>
-                  <ContactBtn />
+                  <RequestBtn />
                   <PhoneBtn variant="glass" />
                 </>
               )}
@@ -211,7 +238,7 @@ export function PageBanner({
           )}
         </div>
         {photo && (
-          <p className="mt-10 flex items-center gap-2 border-t border-white/15 pt-5 text-sm text-white/65 md:mt-14">
+          <p className="mt-10 flex items-center gap-2 text-sm text-white/60 md:mt-12">
             <Camera className="h-4 w-4" />
             {photo.caption}
           </p>
@@ -225,9 +252,12 @@ export function PageBanner({
 export function JumpNav({
   items,
   label,
+  cta,
 }: {
   items: { id: string; label: string }[];
   label: string;
+  /** Replaces the default "Reach Out to Us" button. */
+  cta?: ReactNode;
 }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
   useEffect(() => {
@@ -268,13 +298,7 @@ export function JumpNav({
             </a>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => openContact()}
-          className={cn(buttonClass.accent, "hidden h-9 px-4 text-sm shadow-none md:inline-flex")}
-        >
-          {contact.title}
-        </button>
+        {cta ?? <RequestBtn className="hidden h-9 px-4 text-sm shadow-none md:inline-flex" />}
       </div>
     </nav>
   );

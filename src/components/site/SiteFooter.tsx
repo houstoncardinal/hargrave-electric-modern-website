@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowUp, MapPin, Phone, Printer, Search } from "lucide-react";
-import { company, experience, home, nav, portfolio, team } from "@/lib/content";
+import { company, nav, portfolio, team } from "@/lib/content";
+import { positioning, program, programPath, servicePath, services } from "@/lib/service";
 import { openSearch } from "@/lib/ui";
 import { Logo } from "./Logo";
 import { Affiliations } from "./Chrome";
-import { ContactBtn, MemberLink } from "./Page";
+import { MemberLink } from "./Page";
+import { RequestBtn } from "./Service";
 
 const slug = (s: string) => s.toLowerCase().replace(/\s+/g, "-");
 const link = "text-text transition-colors hover:text-brand";
-/** "Hargrave Electric is a design-build electrical contracting firm located in Houston, Texas." */
-const whoWeAre = (home.body[0] ?? "").split(/(?<=\.)\s+/)[0];
 
 function Col({
   title,
@@ -43,7 +43,7 @@ export function SiteFooter() {
           <Link to="/" aria-label="Home" className="inline-block">
             <Logo className="h-10 md:h-11" />
           </Link>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-text">{whoWeAre}</p>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-text">{positioning.summary}</p>
           <ul className="mt-6 space-y-2.5 text-sm">
             <li>
               <a
@@ -72,7 +72,7 @@ export function SiteFooter() {
               </a>
             </li>
           </ul>
-          <ContactBtn className="mt-6 h-11 px-5 text-sm" />
+          <RequestBtn className="mt-6 h-11 px-5 text-sm" />
         </div>
 
         {/* Link columns */}
@@ -100,16 +100,21 @@ export function SiteFooter() {
               </button>
             </li>
           </Col>
-          <Col title={experience.label} className="hidden sm:block">
-            {experience.projects.map((p, k) => (
-              <li key={p.name}>
-                <Link to="/about/experience" hash={`project-${k + 1}`} className={link}>
-                  {p.name}
+          <Col title="Service">
+            {services.map((s) => (
+              <li key={s.id}>
+                <Link to={servicePath} hash={s.id} className={link}>
+                  {s.title}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to={programPath} className={link}>
+                {program.label}
+              </Link>
+            </li>
           </Col>
-          <Col title={portfolio.label}>
+          <Col title={portfolio.label} className="hidden sm:block">
             {portfolio.groups.map((g) => (
               <li key={g.heading}>
                 <Link to="/portfolio" hash={slug(g.heading)} className={link}>

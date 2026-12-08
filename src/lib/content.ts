@@ -16,8 +16,12 @@ export const company = {
   testimonial: "Our thanks go out to you and the team at Hargrave Electric Co., for a great job.",
 };
 
-/** Primary navigation, in the original order and at the original URLs. */
+/**
+ * Primary navigation: the original pages, in the original order and at the original URLs, led by
+ * the Service Department page (new, see service.ts).
+ */
 export const nav = [
+  { to: "/electrical-service", label: "Service" },
   { to: "/about/experience", label: "Experience" },
   { to: "/about/financial-ability", label: "Financial Ability" },
   { to: "/great-people-do-great-work", label: "Our Team" },

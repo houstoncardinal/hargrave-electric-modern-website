@@ -5,12 +5,14 @@ import {
   ArrowRight,
   Building2,
   CornerDownLeft,
+  Factory,
   FileText,
   Images,
   MessageSquare,
   Phone,
   Search,
   User,
+  Wrench,
 } from "lucide-react";
 import {
   company,
@@ -25,8 +27,10 @@ import {
 } from "@/lib/content";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { OPEN_SEARCH_EVENT, openContact } from "@/lib/ui";
+import { industries, program, programPath, servicePath, services } from "@/lib/service";
 
 const pageTitles: Record<string, string> = {
+  [servicePath]: "Commercial & industrial electrical service",
   "/about/experience": experience.title,
   "/about/financial-ability": financial.title,
   "/great-people-do-great-work": team.title,
@@ -135,6 +139,36 @@ export function CommandMenu() {
                   icon={<FileText className="h-4 w-4" />}
                   title={n.label}
                   meta={pageTitles[n.to]}
+                />
+              ))}
+            </Command.Group>
+
+            <Command.Group heading="Service">
+              <Item
+                value={`service ${program.label} maintenance contract plan`}
+                onSelect={() => run(() => navigate({ to: programPath }))}
+                icon={<FileText className="h-4 w-4" />}
+                title={program.label}
+                meta={program.title}
+              />
+              {services.map((s) => (
+                <Item
+                  key={s.id}
+                  value={`service ${s.title}`}
+                  onSelect={() => run(() => navigate({ to: servicePath, hash: s.id }))}
+                  icon={<Wrench className="h-4 w-4" />}
+                  title={s.title}
+                  meta="Service Department"
+                />
+              ))}
+              {industries.map((i) => (
+                <Item
+                  key={i.id}
+                  value={`industry ${i.title}`}
+                  onSelect={() => run(() => navigate({ to: servicePath, hash: "industries" }))}
+                  icon={<Factory className="h-4 w-4" />}
+                  title={i.title}
+                  meta="Industries we serve"
                 />
               ))}
             </Command.Group>

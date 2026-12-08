@@ -17,6 +17,7 @@ import { CommandMenu } from "@/components/site/CommandMenu";
 import { Toaster } from "@/components/ui/sonner";
 import { buttonClass } from "@/components/site/button";
 import { company, home } from "@/lib/content";
+import { positioning, services } from "@/lib/service";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -92,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#ffffff" },
       { title: "Hargrave Electric" },
-      { name: "description", content: home.body[0] },
+      { name: "description", content: positioning.summary },
       { name: "author", content: company.name },
       { property: "og:site_name", content: "Hargrave Electric" },
       { property: "og:type", content: "website" },
@@ -118,7 +119,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Electrician",
           name: company.name,
           slogan: home.title,
-          description: home.body[0],
+          description: positioning.summary,
+          knowsAbout: services.map((s) => s.title),
+          makesOffer: services.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.title, description: s.text },
+          })),
           telephone: "+1-281-955-5491",
           faxNumber: "+1-281-955-5698",
           address: {

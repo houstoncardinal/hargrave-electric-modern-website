@@ -1,22 +1,46 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { contact } from "./content";
+import { needs } from "./service";
 
 // Required-field messages are the original site's own.
-export const inquirySchema = z.object({
-  firstName: z.string().trim().min(1, contact.errors.firstName).max(100),
-  lastName: z.string().trim().min(1, contact.errors.lastName).max(100),
-  email: z
-    .string()
-    .trim()
-    .min(1, contact.errors.email)
-    .email("Please enter a valid email address.")
-    .max(254),
-  inquiry: z.union([z.literal(""), z.enum(contact.inquiryTypes)]),
-  comments: z.string().trim().max(5000, "Please keep comments under 5,000 characters."),
-  // Honeypot: real visitors never see or fill this field.
-  website: z.string().max(500).optional(),
-});
+const optional = (max: number) => z.string().trim().max(max).optional().default("");
+
+export const inquirySchema = z
+  .object({
+    firstName: z.string().trim().min(1, contact.errors.firstName).max(100),
+    lastName: z.string().trim().min(1, contact.errors.lastName).max(100),
+    email: z
+      .string()
+      .trim()
+      .min(1, contact.errors.email)
+      .email("Please enter a valid email address.")
+      .max(254),
+    inquiry: z.union([z.literal(""), z.enum(contact.inquiryTypes)]),
+    comments: z.string().trim().max(5000, "Please keep comments under 5,000 characters."),
+    // Qualifying details (shown for General and Service and Repair inquiries).
+    company: optional(200),
+    phone: optional(40),
+    role: optional(100),
+    facility: optional(100),
+    location: optional(200),
+    need: optional(100),
+    maintenanceTeam: optional(100),
+    // Honeypot: real visitors never see or fill this field.
+    website: z.string().max(500).optional(),
+  })
+  .superRefine((d, ctx) => {
+    if (d.phone && !/^[\d\s().+\-x]{7,}$/i.test(d.phone))
+      ctx.addIssue({
+        code: "custom",
+        path: ["phone"],
+        message: "Please enter a valid phone number.",
+      });
+    if (d.inquiry !== "Service and Repair") return;
+    if (!d.company)
+      ctx.addIssue({ code: "custom", path: ["company"], message: "Company is required" });
+    if (!d.phone) ctx.addIssue({ code: "custom", path: ["phone"], message: "Phone is required" });
+  });
 
 export type Inquiry = z.infer<typeof inquirySchema>;
 
@@ -57,10 +81,18 @@ export const submitInquiry = createServerFn({ method: "POST" })
       ? override.split(",").map((s) => s.trim())
       : [routes[data.inquiry || contact.inquiryDefault] ?? routes["General"]!];
 
+    const needLabel = needs.find((n) => n.id === data.need)?.label ?? data.need;
     const text = [
       `First Name: ${data.firstName}`,
       `Last Name: ${data.lastName}`,
       `Email: ${data.email}`,
+      `Phone: ${data.phone || "(not given)"}`,
+      `Company: ${data.company || "(not given)"}`,
+      `Job title: ${data.role || "(not given)"}`,
+      `Facility type: ${data.facility || "(not given)"}`,
+      `Facility location: ${data.location || "(not given)"}`,
+      `Needs: ${needLabel || "(not given)"}`,
+      `Maintenance team on site: ${data.maintenanceTeam || "(not given)"}`,
       `${contact.inquiryLabel} ${data.inquiry || contact.inquiryNone}`,
       "",
       "Additional Comments:",
@@ -75,7 +107,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
           from,
           to,
           reply_to: data.email,
-          subject: `Website inquiry${data.inquiry ? ` (${data.inquiry})` : ""} — ${data.firstName} ${data.lastName}`,
+          subject: `Website inquiry${data.inquiry ? ` (${data.inquiry})` : ""} — ${data.firstName} ${data.lastName}${data.company ? `, ${data.company}` : ""}`,
           text,
         }),
       });

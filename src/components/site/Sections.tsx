@@ -3,16 +3,9 @@ import { useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   Camera,
-  Building2,
-  Calculator,
   CalendarCheck,
   CheckCircle2,
   Images,
-  Landmark,
-  MapPin,
-  MessageSquare,
-  Phone,
-  Printer,
   ShieldCheck,
   Trees,
   Warehouse,
@@ -27,30 +20,20 @@ import {
   financial,
   home,
   portfolio,
-  projectBySlug,
   team,
   thumb,
   type Project,
 } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import { openContact } from "@/lib/ui";
-import { Btn, ContactBtn, MemberLink, PhoneBtn, SectionHead } from "./Page";
+import { Btn, ContactBtn, MemberLink, PhoneBtn, RequestBtn, SectionHead } from "./Page";
+import { needs, servicePath } from "@/lib/service";
 import { CountUp, Reveal } from "./Motion";
-import { Affiliations } from "./Chrome";
-import { InquiryForm } from "./InquiryForm";
 
 const groupOf = (slug: string) =>
   portfolio.groups.find((g) => g.projects.some((p) => p.slug === slug))?.heading ?? "";
 
-const inquiryIcons: Record<string, ReactNode> = {
-  General: <MessageSquare className="h-4 w-4" />,
-  Accounting: <Calculator className="h-4 w-4" />,
-  "Service and Repair": <Wrench className="h-4 w-4" />,
-};
-
 /** The three sentences of the home statement, kept verbatim. */
 const sentences = (home.body[0] ?? "").split(/(?<=\.)\s+/);
-const president = team.members[0];
 
 /** Figures quoted verbatim from each Experience project description. */
 const figures = ["381,400 SF", "750 Ft.", "Super Bowl XXXVIII", "380,000 SF"];
@@ -67,130 +50,6 @@ const glassStat =
   "glass group block h-full rounded-xl px-4 py-3 transition-colors hover:border-white/40 hover:bg-white/15";
 
 /** The project pictured in the hero, credited and linked to its gallery. */
-const heroProject = projectBySlug("astoria-condominium");
-const heroPhoto = banners.portfolio;
-
-export function HomeHero() {
-  const split = home.title.indexOf(" & ");
-  const lines = [home.title.slice(0, split), home.title.slice(split + 1)];
-  const group = heroProject ? groupOf(heroProject.slug) : "";
-  return (
-    <section className="relative isolate overflow-hidden bg-ink text-white">
-      {/* Duotone photograph in the logo blue */}
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <img
-          src={heroPhoto.src}
-          alt=""
-          fetchPriority="high"
-          className="h-full w-full object-cover object-[65%_35%] grayscale contrast-[1.2] brightness-110 animate-kenburns"
-        />
-        <div className="absolute inset-0 bg-brand/90 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/0 max-lg:via-ink/85 max-lg:to-ink/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-ink/40" />
-        <div className="absolute inset-y-0 left-0 w-1/2 bg-[radial-gradient(60%_60%_at_20%_40%,rgb(0_85_165/0.35),transparent)]" />
-      </div>
-
-      <div className="shell relative flex flex-col justify-center pb-10 pt-14 md:pt-20 lg:min-h-[min(calc(100svh-var(--header-full)-5.5rem),40rem)] lg:pb-16">
-        <div className="max-w-3xl">
-          <p className="flex items-center gap-3 text-sm font-semibold text-white/85 animate-rise">
-            <span aria-hidden className="brand-stripe h-1 w-10 rounded-full" />
-            {home.banner}
-          </p>
-          <h1 className="t-hero mt-6 text-[clamp(2.75rem,6.2vw,5.75rem)] leading-[0.98] text-white">
-            {lines.map((l, k) => (
-              <span key={l} className="block overflow-hidden pb-[0.08em]">
-                <span
-                  className="block animate-line"
-                  style={{ animationDelay: `${100 + k * 120}ms` }}
-                >
-                  {l}
-                </span>
-              </span>
-            ))}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 animate-rise [animation-delay:300ms] md:text-[1.375rem] md:leading-relaxed">
-            {sentences[0]}
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3 animate-rise [animation-delay:400ms]">
-            <ContactBtn className="h-14 px-8 text-base" />
-            <Btn to="/about/experience" variant="onBlue" className="h-14 px-7 text-base">
-              {home.cta}
-            </Btn>
-          </div>
-        </div>
-
-        {/* Project credit */}
-        {heroProject && (
-          <Link
-            to="/portfolio/$project"
-            params={{ project: heroProject.slug }}
-            className="glass group absolute bottom-10 right-5 hidden items-center gap-3 rounded-xl py-2.5 pl-2.5 pr-4 transition-colors hover:bg-white/15 md:right-8 lg:bottom-16 lg:flex"
-          >
-            <img
-              src={thumb(heroProject.images[0] ?? "")}
-              alt=""
-              className="h-11 w-14 rounded-md object-cover"
-            />
-            <span className="leading-tight">
-              <span className="flex items-center gap-1.5 text-[0.6875rem] text-white/60">
-                <Camera className="h-3 w-3" />
-                {group}
-              </span>
-              <span className="mt-0.5 block text-sm font-semibold text-white">
-                {heroProject.name}
-              </span>
-            </span>
-            <ArrowUpRight className="ml-1 h-4 w-4 text-white/60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-          </Link>
-        )}
-      </div>
-
-      {/* Inquiry bar */}
-      <div className="shell">
-        <div className="relative grid overflow-hidden rounded-t-2xl bg-white text-ink lg:grid-cols-[auto_1fr_auto]">
-          <div aria-hidden className="brand-stripe absolute inset-x-0 top-0 h-1" />
-          <p className="flex items-center px-5 pb-1 pt-5 text-sm font-semibold text-ink lg:border-r lg:px-7 lg:py-0">
-            {contact.inquiryLabel}
-          </p>
-          <div className="grid grid-cols-3">
-            {contact.inquiryTypes.map((t, k) => (
-              <Link
-                key={t}
-                to="/contact"
-                search={{ type: t }}
-                hash="inquiry"
-                className={cn(
-                  "group flex items-center gap-3 px-3 py-4 text-sm font-semibold transition-colors hover:bg-surface sm:px-5 lg:px-6 lg:py-6",
-                  k > 0 && "border-l",
-                )}
-              >
-                <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white sm:inline-flex lg:hidden xl:inline-flex">
-                  {inquiryIcons[t]}
-                </span>
-                <span className="min-w-0 flex-1 leading-snug">{t}</span>
-                <ArrowUpRight className="hidden h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand md:block lg:hidden xl:block" />
-              </Link>
-            ))}
-          </div>
-          <a
-            href={company.phoneHref}
-            className="group hidden items-center gap-3 border-t bg-surface px-5 py-4 transition-colors hover:bg-brand-soft sm:flex lg:border-l lg:border-t-0 lg:px-7"
-          >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-signal text-white">
-              <Phone className="h-4 w-4" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-xs text-muted-foreground">Phone:</span>
-              <span className="block text-base font-bold text-ink group-hover:text-brand">
-                {company.phone}
-              </span>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Stats bar — directly below the hero                                      */
@@ -259,226 +118,12 @@ export function StatsBar() {
 /* ------------------------------------------------------------------ */
 /* About — photo collage beside the company statement                  */
 /* ------------------------------------------------------------------ */
-const points = [
-  "design-build electrical contracting firm",
-  "family-owned business",
-  "turnkey electrical installations",
-  "on time and on budget",
-];
-
-export function About() {
-  return (
-    <section className="bg-white">
-      <div className="shell section-y grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-        {/* Collage */}
-        <Reveal className="relative lg:col-span-6">
-          <div className="grid aspect-[4/3] grid-cols-6 grid-rows-6 gap-2 sm:aspect-square sm:gap-3">
-            <img
-              src={banners.portfolio.src}
-              alt={banners.portfolio.caption}
-              loading="lazy"
-              className="col-span-4 row-span-6 h-full w-full rounded-2xl object-cover"
-            />
-            <img
-              src="/images/projects/newpark-corporate-office/1.webp"
-              alt=""
-              loading="lazy"
-              className="col-span-2 row-span-3 h-full w-full rounded-2xl object-cover"
-            />
-            <img
-              src="/images/projects/mercedes-benz-greenspoint/1.webp"
-              alt=""
-              loading="lazy"
-              className="col-span-2 row-span-3 h-full w-full rounded-2xl object-cover"
-            />
-          </div>
-          <div className="absolute -bottom-6 left-4 rounded-2xl bg-ink p-5 text-white shadow-float md:left-8 md:p-7">
-            <CountUp
-              value="25 Years"
-              className="t-figure block text-[1.875rem] text-white md:text-[2.5rem]"
-            />
-            <p className="mt-2 max-w-[13rem] text-sm text-white/70">{home.banner}</p>
-          </div>
-        </Reveal>
-
-        {/* Statement */}
-        <Reveal delay={100} className="lg:col-span-6">
-          <p className="eyebrow">{company.name}</p>
-          <h2 className="t-section mt-4">{sentences[0]}</h2>
-          <p className="mt-6 text-lg leading-relaxed text-text">{sentences[1]}</p>
-          <ul className="mt-8 grid border-t sm:grid-cols-2 sm:gap-x-8">
-            {points.map((p) => (
-              <li
-                key={p}
-                className="flex items-center gap-3 border-b py-3.5 text-[0.9375rem] font-semibold text-ink"
-              >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
-                <span className="first-letter:uppercase">{p}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-9 flex flex-wrap items-center justify-between gap-6 border-t pt-7">
-            {president && (
-              <MemberLink m={president} className="group flex items-center gap-4">
-                <img
-                  src={president.img}
-                  alt={president.name}
-                  loading="lazy"
-                  className="h-14 w-14 rounded-full object-cover object-top ring-4 ring-brand-soft"
-                />
-                <span>
-                  <span className="block font-semibold text-ink group-hover:text-brand">
-                    {president.name}
-                  </span>
-                  <span className="block text-sm text-muted-foreground">{president.role}</span>
-                </span>
-              </MemberLink>
-            )}
-            <Btn to="/about/experience" variant="dark">
-              {home.cta}
-            </Btn>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Why Hargrave — the promise "On time, on budget, & always reliable." */
 /* split into its three parts, each backed by evidence quoted from the */
 /* site and linked to where it comes from.                             */
 /* ------------------------------------------------------------------ */
-type Proof = { quote: string; source: string } & (
-  | { kind: "project"; hash: string }
-  | { kind: "member"; slug: string }
-  | { kind: "page"; to: "/about/financial-ability" | "/" }
-);
-
-const promises: { title: string; proofs: Proof[] }[] = [
-  {
-    title: "On time",
-    proofs: [
-      {
-        kind: "project",
-        hash: "project-3",
-        quote: "completed in record time to accommodate the Super Bowl XXXVIII",
-        source: experience.projects[2]?.name ?? "",
-      },
-      {
-        kind: "project",
-        hash: "project-1",
-        quote: "fast track utilizing design-build delivery",
-        source: experience.projects[0]?.name ?? "",
-      },
-    ],
-  },
-  {
-    title: "on budget",
-    proofs: [
-      {
-        kind: "page",
-        to: "/",
-        quote: "providing the customer with a final product that is on time and on budget",
-        source: company.name,
-      },
-      {
-        kind: "member",
-        slug: team.members[1]?.slug ?? "",
-        quote: "purchasing required materials for our day to day operations",
-        source: `${team.members[1]?.name ?? ""}, ${team.members[1]?.role ?? ""}`,
-      },
-    ],
-  },
-  {
-    title: "always reliable",
-    proofs: [
-      {
-        kind: "page",
-        to: "/about/financial-ability",
-        quote: "We are able to bond projects up to $10 Million Dollars in size.",
-        source: financial.label,
-      },
-      {
-        kind: "page",
-        to: "/about/financial-ability",
-        quote: "We have maintained great working relationships with many financial institutions",
-        source: financial.title,
-      },
-    ],
-  },
-];
-
-function ProofLink({
-  p,
-  className,
-  children,
-}: {
-  p: Proof;
-  className: string;
-  children: ReactNode;
-}) {
-  if (p.kind === "project")
-    return (
-      <Link to="/about/experience" hash={p.hash} className={className}>
-        {children}
-      </Link>
-    );
-  if (p.kind === "member")
-    return (
-      <Link
-        to="/great-people-do-great-work/$member"
-        params={{ member: p.slug }}
-        className={className}
-      >
-        {children}
-      </Link>
-    );
-  return (
-    <Link to={p.to} className={className}>
-      {children}
-    </Link>
-  );
-}
-
-export function WhyHargrave() {
-  return (
-    <section className="border-y bg-white">
-      <div className="shell py-12 md:py-16">
-        <h2 className="sr-only">{home.title}</h2>
-        <div className="grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
-          {promises.map((pr, k) => (
-            <Reveal key={pr.title} delay={k * 80} className="bg-white">
-              <div className="flex h-full flex-col p-6 md:p-8">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="t-section text-[clamp(1.75rem,2.6vw,2.375rem)] first-letter:uppercase">
-                    {pr.title}
-                  </h3>
-                  <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-signal" />
-                </div>
-                <ul className="mt-6 space-y-4 border-t pt-6">
-                  {pr.proofs.map((p) => (
-                    <li key={p.quote}>
-                      <ProofLink p={p} className="group block">
-                        <span className="block leading-snug text-ink group-hover:text-brand">
-                          “{p.quote}”
-                        </span>
-                        <span className="mt-1.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-                          {p.source}
-                          <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
-                        </span>
-                      </ProofLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Scope — "small service work to multi-million dollar projects".      */
@@ -656,10 +301,10 @@ export function Capabilities({ tone = "stone" }: { tone?: "stone" | "white" }) {
                   <Attributed m={brandon} quote="Electrical Service, Construction & Maintenance" />
                 </div>
                 <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                  <ContactBtn type="Service and Repair">
+                  <RequestBtn>
                     <Wrench className="h-4 w-4" />
-                    Service and Repair
-                  </ContactBtn>
+                    Request Service
+                  </RequestBtn>
                   <PhoneBtn />
                 </div>
               </div>
@@ -909,55 +554,6 @@ export function PortfolioBento() {
 /* ------------------------------------------------------------------ */
 /* Experience — project cards, each led by its key figure              */
 /* ------------------------------------------------------------------ */
-function ExpMedia({ k, className }: { k: number; className?: string }) {
-  const ph = expPhotos[k];
-  return (
-    <div className={cn("relative isolate overflow-hidden bg-ink", className)}>
-      {ph ? (
-        <img
-          src={ph.src}
-          alt={experience.projects[k]?.name ?? ""}
-          loading="lazy"
-          className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-      ) : (
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-brand to-ink" />
-      )}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
-      <p className="t-figure absolute bottom-5 left-5 right-5 text-[clamp(1.75rem,2.4vw,2.375rem)] text-white">
-        {figures[k]}
-      </p>
-    </div>
-  );
-}
-
-export function ExperienceCards() {
-  return (
-    <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-      {experience.projects.map((p, k) => (
-        <Reveal key={p.name} delay={k * 70} className="w-[78vw] shrink-0 snap-start sm:w-auto">
-          <Link
-            to="/about/experience"
-            hash={`project-${k + 1}`}
-            className="group card flex h-full flex-col overflow-hidden transition-shadow hover:shadow-float"
-          >
-            <ExpMedia k={k} className="h-48" />
-            <span className="flex flex-1 flex-col p-5 md:p-6">
-              <span className="t-title text-[1.0625rem] text-ink group-hover:text-brand">
-                {p.name}
-              </span>
-              <span className="mt-3 line-clamp-4 text-sm leading-relaxed text-text">{p.text}</span>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand">
-                {experience.label}
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </span>
-            </span>
-          </Link>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Financial                                                           */
@@ -995,89 +591,6 @@ export function InsuranceCards({ className }: { className?: string }) {
         })}
       </div>
     </div>
-  );
-}
-
-const partners = [
-  {
-    id: "surety",
-    icon: <ShieldCheck className="h-5 w-5" />,
-    heading: financial.surety.heading,
-    name: financial.surety.name,
-  },
-  {
-    id: "agency",
-    icon: <Building2 className="h-5 w-5" />,
-    heading: financial.agency.heading,
-    name: financial.agency.name,
-  },
-  ...financial.banks.items.map((b) => ({
-    id: "banks",
-    icon: <Landmark className="h-5 w-5" />,
-    heading: financial.banks.heading,
-    name: b.name,
-  })),
-];
-
-export function FinancialSplit() {
-  return (
-    <section className="bg-surface">
-      <div className="shell section-y grid gap-10 lg:grid-cols-12 lg:gap-14">
-        <Reveal className="lg:col-span-5">
-          <div className="relative isolate flex h-full min-h-[18rem] flex-col justify-end overflow-hidden rounded-2xl bg-ink p-6 text-white md:min-h-[26rem] md:p-9">
-            <img
-              src="/images/projects/superior-energy/1.webp"
-              alt=""
-              loading="lazy"
-              className="absolute inset-0 -z-10 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
-            <CountUp
-              value="$10 Million"
-              className="t-figure block whitespace-nowrap text-[clamp(2.5rem,4.4vw,4rem)] text-white"
-            />
-            <p className="mt-3 max-w-sm text-white/80">
-              We are able to bond projects up to $10 Million Dollars in size.
-            </p>
-            <p className="mt-6 flex flex-wrap items-center gap-x-2 border-t border-white/15 pt-5 text-sm text-white/70">
-              <span className="font-semibold text-white">{financial.surety.heading}</span>
-              {financial.surety.name}
-            </p>
-          </div>
-        </Reveal>
-        <Reveal delay={100} className="lg:col-span-7">
-          <p className="eyebrow">{financial.label}</p>
-          <h2 className="t-section mt-4">{financial.title}</h2>
-          <p className="mt-5 text-lg leading-relaxed text-text">{financial.body}</p>
-          <InsuranceCards className="mt-8" />
-          <ul className="mt-3 grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
-            {partners.map((p) => (
-              <li key={p.name}>
-                <Link
-                  to="/about/financial-ability"
-                  hash={p.id}
-                  className="group block h-full rounded-xl border bg-white p-4 transition-colors hover:border-brand/40"
-                >
-                  <span>
-                    <span className="block text-xs text-muted-foreground">{p.heading}</span>
-                    <span className="mt-0.5 block text-sm font-semibold leading-snug text-ink group-hover:text-brand">
-                      {p.name}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Btn to="/about/financial-ability">{financial.label}</Btn>
-            <ContactBtn variant="outline" type="Accounting">
-              <Calculator className="h-4 w-4" />
-              Accounting
-            </ContactBtn>
-          </div>
-        </Reveal>
-      </div>
-    </section>
   );
 }
 
@@ -1130,48 +643,60 @@ export function ContactCta() {
     <section className="bg-white">
       <div className="shell py-12 md:py-16">
         <Reveal>
-          <div className="relative overflow-hidden rounded-2xl bg-ink text-white">
+          <div className="relative isolate overflow-hidden rounded-2xl bg-ink text-white">
+            <img
+              aria-hidden
+              src={banners.contact.src}
+              alt=""
+              loading="lazy"
+              className="duotone absolute inset-0 -z-10 h-full w-full object-cover opacity-40"
+            />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/90 to-ink/60" />
             <div aria-hidden className="brand-stripe h-1" />
-            <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
-              <div className="lg:col-span-5">
-                <p className="eyebrow text-sky">{contact.label}</p>
-                <h2 className="t-section mt-3 text-white">{contact.title}</h2>
-                <a
-                  href={company.phoneHref}
-                  className="t-figure mt-5 inline-flex items-center gap-3 text-[clamp(1.5rem,2.4vw,2rem)] text-white hover:text-sky"
-                >
-                  <Phone className="h-6 w-6 text-signal" />
-                  {company.phone}
-                </a>
-                <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/65">
-                  <span>Fax: {company.fax}</span>
-                  <a
-                    href={company.mapUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-white"
-                  >
-                    {company.street}, {company.cityLine}
-                  </a>
+            <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-12">
+              <div className="lg:col-span-6">
+                <p className="eyebrow text-sky">Service Department</p>
+                <h2 className="t-section mt-4 text-white">
+                  Need an electrician who knows your facility?
+                </h2>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/75">
+                  Troubleshooting, repairs, planned maintenance and upgrades for commercial and
+                  industrial facilities across the Houston area.
                 </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <RequestBtn />
+                  <PhoneBtn variant="glass" />
+                </div>
               </div>
-              <div className="lg:col-span-7">
-                <p className="text-sm font-semibold text-white/80">{contact.inquiryLabel}</p>
-                <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                  {contact.inquiryTypes.map((t) => (
+              <div className="lg:col-span-6">
+                <p className="text-sm font-semibold text-white/80">How can we help?</p>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {needs.map((n) => (
                     <Link
-                      key={t}
-                      to="/contact"
-                      search={{ type: t }}
-                      hash="inquiry"
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/5 px-4 py-4 text-[0.9375rem] font-semibold transition-colors hover:border-white hover:bg-white hover:text-ink sm:flex-col sm:items-start sm:py-5"
+                      key={n.id}
+                      to={servicePath}
+                      search={{ need: n.id }}
+                      hash="request"
+                      className="group flex flex-col justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.06] p-4 transition-colors hover:border-white hover:bg-white hover:text-ink md:p-5"
                     >
-                      <span className="text-sky group-hover:text-brand">{inquiryIcons[t]}</span>
-                      <span className="flex-1 sm:flex-none">{t}</span>
-                      <ArrowUpRight className="h-4 w-4 text-white/50 group-hover:text-brand sm:hidden" />
+                      <span className="flex items-start justify-between gap-3">
+                        <span className="font-semibold leading-snug">{n.label}</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-white/50 group-hover:text-brand" />
+                      </span>
+                      <span className="text-sm text-white/60 group-hover:text-text">{n.short}</span>
                     </Link>
                   ))}
                 </div>
+                <p className="mt-4 text-sm text-white/60">
+                  Accounting or general question?{" "}
+                  <Link
+                    to="/contact"
+                    hash="inquiry"
+                    className="font-semibold text-white hover:text-sky"
+                  >
+                    {contact.title}
+                  </Link>
+                </p>
               </div>
             </div>
           </div>
@@ -1184,89 +709,31 @@ export function ContactCta() {
 /* ------------------------------------------------------------------ */
 /* Contact section                                                     */
 /* ------------------------------------------------------------------ */
-export function ContactSection({
-  heading = true,
-  initialType,
-}: {
-  heading?: boolean;
-  initialType?: string | undefined;
-}) {
-  const row = "flex items-start gap-4 border-t border-white/10 py-5";
-  const ico =
-    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sky";
-  return (
-    <section id="inquiry" className="scroll-mt-20 bg-white">
-      <div className="shell section-y grid gap-4 lg:grid-cols-12">
-        <Reveal className="lg:col-span-5">
-          <div className="flex h-full flex-col rounded-2xl bg-ink p-7 text-white md:p-9">
-            <p className="eyebrow text-sky">{contact.label}</p>
-            {heading && <h2 className="t-section mt-4 text-white">{contact.title}</h2>}
-            <div className="mt-7">
-              <a href={company.phoneHref} className={cn(row, "group")}>
-                <span className={ico}>
-                  <Phone className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-sm text-white/60">Phone:</span>
-                  <span className="t-figure mt-1 block text-[1.75rem] text-white group-hover:text-sky">
-                    {company.phone}
-                  </span>
-                </span>
-              </a>
-              <div className={row}>
-                <span className={ico}>
-                  <Printer className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-sm text-white/60">Fax:</span>
-                  <span className="mt-1 block font-semibold">{company.fax}</span>
-                </span>
-              </div>
-              <a
-                href={company.mapUrl}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(row, "group")}
-              >
-                <span className={ico}>
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block font-semibold group-hover:text-sky">{company.street}</span>
-                  <span className="block text-white/70">{company.cityLine}</span>
-                </span>
-              </a>
-            </div>
-            <div className="mt-2 min-h-[12rem] flex-1 overflow-hidden rounded-xl bg-navy-2">
-              <iframe
-                title={`${company.street}, ${company.cityLine}`}
-                src={company.mapEmbed}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full min-h-[12rem] w-full"
-              />
-            </div>
-          </div>
-        </Reveal>
-        <Reveal delay={80} className="lg:col-span-7">
-          <div className="card h-full p-6 md:p-10">
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b pb-6">
-              <div>
-                <p className="t-title text-[1.375rem]">{contact.title}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{company.name}</p>
-              </div>
-              <Affiliations size={34} />
-            </div>
-            <InquiryForm initialType={initialType} />
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Experience rows (Experience page)                                   */
+function ExpMedia({ k, className }: { k: number; className?: string }) {
+  const ph = expPhotos[k];
+  return (
+    <div className={cn("relative isolate overflow-hidden bg-ink", className)}>
+      {ph ? (
+        <img
+          src={ph.src}
+          alt={experience.projects[k]?.name ?? ""}
+          loading="lazy"
+          className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : (
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-brand to-ink" />
+      )}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent" />
+      <p className="t-figure absolute bottom-5 left-5 right-5 text-[clamp(1.75rem,2.4vw,2.375rem)] text-white">
+        {figures[k]}
+      </p>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 export function ExperienceRows() {
   return (

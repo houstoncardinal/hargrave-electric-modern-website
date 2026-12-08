@@ -1,7 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { MapPin, Menu, Phone, Printer, Search, X } from "lucide-react";
-import { company, contact, home, nav } from "@/lib/content";
+import { ArrowRight, MapPin, Menu, Phone, Printer, Search, X } from "lucide-react";
+import { company, home, nav } from "@/lib/content";
+import { program, programPath, servicePath } from "@/lib/service";
 import { Logo } from "./Logo";
 import { buttonClass } from "./button";
 import { cn } from "@/lib/utils";
@@ -59,10 +60,19 @@ export function SiteHeader() {
           )}
         >
           <div className="shell flex h-10 items-center justify-between gap-6">
-            <p className="inline-flex items-center gap-2 font-medium text-ink">
-              <span className="h-1.5 w-1.5 rounded-full bg-signal" />
-              {home.banner}
-            </p>
+            <div className="flex items-center divide-x divide-border">
+              <p className="inline-flex items-center gap-2 pr-5 font-medium text-ink">
+                <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+                {home.banner}
+              </p>
+              <Link
+                to={programPath}
+                className="inline-flex items-center gap-1.5 pl-5 font-semibold text-brand hover:text-brand-dark"
+              >
+                {program.label}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
             <div className="flex items-center divide-x divide-border">
               <a
                 href={company.mapUrl}
@@ -132,14 +142,14 @@ export function SiteHeader() {
               <Search className="h-4 w-4" />
             </button>
             <Link
-              to="/contact"
-              hash="inquiry"
+              to={servicePath}
+              hash="request"
               className={cn(
                 buttonClass.accent,
                 "hidden h-11 whitespace-nowrap px-5 text-sm sm:inline-flex",
               )}
             >
-              {contact.title}
+              Request Service
             </Link>
             <button
               type="button"
@@ -187,13 +197,13 @@ export function SiteHeader() {
                   <Phone className="h-4 w-4" /> {company.phone}
                 </a>
                 <Link
-                  to="/contact"
-                  hash="inquiry"
+                  to={servicePath}
+                  hash="request"
                   tabIndex={open ? 0 : -1}
                   onClick={() => setOpen(false)}
                   className={cn(buttonClass.accent, "px-3")}
                 >
-                  {contact.title}
+                  Request Service
                 </Link>
               </div>
             </nav>
